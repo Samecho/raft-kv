@@ -1,0 +1,15 @@
+name: Go
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.14'
+      - run: go test -race ./...
+      - run: go build -race -o /tmp/raftkv ./cmd/raftkv
+      - run: go run -race ./cmd/lab -node /tmp/raftkv -faults-only

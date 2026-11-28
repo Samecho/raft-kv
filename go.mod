@@ -3,6 +3,7 @@ module github.com/Samecho/raft-kv
 go 1.25.0
 
 require (
+	github.com/anishathalye/porcupine v1.1.0
 	google.golang.org/grpc v1.72.2
 	google.golang.org/protobuf v1.36.6
 )

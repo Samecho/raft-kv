@@ -7,14 +7,24 @@ services:
     volumes: ["node-a:/data"]
   b:
     image: raft-kv:local
+    pull_policy: never
     command: ["-id=b", "-listen=:7400", "-peers=a=a:7400,c=c:7400"]
     ports: ["127.0.0.1:7402:7400"]
     volumes: ["node-b:/data"]
   c:
     image: raft-kv:local
+    pull_policy: never
     command: ["-id=c", "-listen=:7400", "-peers=a=a:7400,b=b:7400"]
     ports: ["127.0.0.1:7403:7400"]
     volumes: ["node-c:/data"]
+
+  lab:
+    profiles: ["lab"]
+    build: .
+    image: raft-kv:local
+    entrypoint: ["lab"]
+    command: ["-out=/out"]
+    volumes: ["./out:/out"]
 
 volumes:
   node-a:
