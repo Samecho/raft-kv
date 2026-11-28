@@ -1,0 +1,22 @@
+services:
+  a:
+    build: .
+    image: raft-kv:local
+    command: ["-id=a", "-listen=:7400", "-peers=b=b:7400,c=c:7400"]
+    ports: ["127.0.0.1:7401:7400"]
+    volumes: ["node-a:/data"]
+  b:
+    image: raft-kv:local
+    command: ["-id=b", "-listen=:7400", "-peers=a=a:7400,c=c:7400"]
+    ports: ["127.0.0.1:7402:7400"]
+    volumes: ["node-b:/data"]
+  c:
+    image: raft-kv:local
+    command: ["-id=c", "-listen=:7400", "-peers=a=a:7400,b=b:7400"]
+    ports: ["127.0.0.1:7403:7400"]
+    volumes: ["node-c:/data"]
+
+volumes:
+  node-a:
+  node-b:
+  node-c:
