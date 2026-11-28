@@ -1,0 +1,119 @@
+{
+  "os": "linux",
+  "arch": "amd64",
+  "go": "go1.25.14",
+  "faults": [
+    {
+      "seed": 42,
+      "operations": 127,
+      "acknowledged_puts_recovered": 12,
+      "leader_kill_ms": 369.834377,
+      "partition_until_write_ms": 347.705139,
+      "minority_acknowledgments": 0,
+      "committed_write_recovered_without_reply": true,
+      "porcupine": "ok"
+    },
+    {
+      "seed": 43,
+      "operations": 127,
+      "acknowledged_puts_recovered": 12,
+      "leader_kill_ms": 300.988038,
+      "partition_until_write_ms": 439.243884,
+      "minority_acknowledgments": 0,
+      "committed_write_recovered_without_reply": true,
+      "porcupine": "ok"
+    },
+    {
+      "seed": 44,
+      "operations": 127,
+      "acknowledged_puts_recovered": 12,
+      "leader_kill_ms": 317.835859,
+      "partition_until_write_ms": 343.598565,
+      "minority_acknowledgments": 0,
+      "committed_write_recovered_without_reply": true,
+      "porcupine": "ok"
+    },
+    {
+      "seed": 45,
+      "operations": 127,
+      "acknowledged_puts_recovered": 12,
+      "leader_kill_ms": 296.325009,
+      "partition_until_write_ms": 374.080201,
+      "minority_acknowledgments": 0,
+      "committed_write_recovered_without_reply": true,
+      "porcupine": "ok"
+    },
+    {
+      "seed": 46,
+      "operations": 127,
+      "acknowledged_puts_recovered": 12,
+      "leader_kill_ms": 382.592852,
+      "partition_until_write_ms": 355.069784,
+      "minority_acknowledgments": 0,
+      "committed_write_recovered_without_reply": true,
+      "porcupine": "ok"
+    }
+  ],
+  "benchmark": [
+    {
+      "nodes": 1,
+      "operations": 2000,
+      "ops_per_second": 893.0463718083822,
+      "p99_ms": 11.480793
+    },
+    {
+      "nodes": 3,
+      "operations": 2000,
+      "ops_per_second": 774.2539765622296,
+      "p99_ms": 14.560986
+    },
+    {
+      "nodes": 1,
+      "operations": 2000,
+      "ops_per_second": 373.0830467013389,
+      "p99_ms": 122.285911
+    },
+    {
+      "nodes": 3,
+      "operations": 2000,
+      "ops_per_second": 789.4725029103548,
+      "p99_ms": 12.114786
+    },
+    {
+      "nodes": 1,
+      "operations": 2000,
+      "ops_per_second": 900.0194741263705,
+      "p99_ms": 11.382696
+    },
+    {
+      "nodes": 3,
+      "operations": 2000,
+      "ops_per_second": 771.8148460038956,
+      "p99_ms": 13.582085
+    },
+    {
+      "nodes": 1,
+      "operations": 2000,
+      "ops_per_second": 904.5526537135056,
+      "p99_ms": 10.506193
+    },
+    {
+      "nodes": 3,
+      "operations": 2000,
+      "ops_per_second": 780.3540359040253,
+      "p99_ms": 12.897721
+    },
+    {
+      "nodes": 1,
+      "operations": 2000,
+      "ops_per_second": 893.7733754807302,
+      "p99_ms": 11.934043
+    },
+    {
+      "nodes": 3,
+      "operations": 2000,
+      "ops_per_second": 768.0159414058336,
+      "p99_ms": 14.007588
+    }
+  ]
+}
