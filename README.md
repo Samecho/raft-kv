@@ -20,7 +20,7 @@ A three-node key-value store with a durable Raft log. Each operation, including 
 docker compose run --build --rm lab
 ~~~
 
-The lab runs on Linux and writes a JSON report plus the client histories and Porcupine timelines under `out/`. Each run kills a leader during a seeded concurrent workload, isolates a leader from both peers, and exits a process after a specific put commits but before the gRPC handler can reply. It restarts all three nodes from their existing WALs. Use `lab -seed 42 -rounds 1 -faults-only` to repeat the first workload and fault sequence. Election deadlines and the ordering of concurrent requests can vary.
+The lab runs on Linux and writes a JSON report plus the client histories and Porcupine timelines under `out/`. Each run kills a leader during a seeded concurrent workload, isolates a leader from both peers, and exits a process after a specific put commits but before the gRPC handler can reply. It restarts all three nodes from their existing WALs. Use `docker compose run --rm lab -out=/out -seed=42 -rounds=1 -faults-only` to repeat the first workload and fault sequence. Election deadlines and the ordering of concurrent requests can vary.
 
 The throughput test sends 2,000 puts of 128 bytes over gRPC with eight clients, after 32 warm-up puts. The three nodes run as separate processes inside one Docker Desktop Linux container on an i7-14700F. The chart shows all five runs and their medians. The single-node p99 reached 122 ms in one run. The lab does not measure why that run was slower. See the [raw measurements](results/run.json).
 
